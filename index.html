@@ -738,6 +738,24 @@ html.touch .atmo-bar{display:none}
 }
 
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} html.js [data-rv]{opacity:1;transform:none} }
+
+/* --- review fixes --- */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+img{height:auto}
+.garland{transition:opacity .35s}
+.garland-off .garland{opacity:0}
+.mbar{display:none}
+
+.where .lead{max-width:56ch}
+.where-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media (max-width:700px){
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(18,14,11,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 -1px 0 rgba(243,231,213,.14);transform:translateY(110%);transition:transform .3s}
+  .mbar.on{transform:none}
+  .mbar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:var(--r);font:600 16px/1 var(--sans);text-align:center}
+  .mbar .m-tel{box-shadow:inset 0 0 0 1px rgba(243,231,213,.28);color:var(--cream)}
+  .mbar .m-bk{background:#8f2a22;color:#fff}
+  .foot{padding-bottom:84px}
+}
 </style>
 <noscript><style>#stage.pre .side{opacity:1}#stage .vid{opacity:1}</style></noscript>
 </head>
@@ -759,12 +777,12 @@ html.touch .atmo-bar{display:none}
   </header>
 <div class="mnu" id="mnu" aria-hidden="true">
   <nav aria-label="Меню">
-    <a href="#about">Наш ритуал</a><a href="#services">Бани и цены</a><a href="#quiz">Подбор вечера</a><a href="#atmo">Фотографии</a><a href="#booking">Бронь</a><a href="#gift">Сертификат</a><a href="#rules">Правила</a><a href="#faq">Вопросы</a>
+    <a href="#about">Наш ритуал</a><a href="#services">Бани и цены</a><a href="#quiz">Подбор вечера</a><a href="#atmo">Фотографии</a><a href="#booking">Бронь</a><a href="#gift">Сертификат</a><a href="#where">Как добраться</a><a href="#rules">Правила</a><a href="#faq">Вопросы</a>
   </nav>
 </div>
 <div id="stage" class="pre">
   <div class="vid" id="vid" aria-hidden="true">
-    <div class="vmedia" id="vmedia"><div class="poster"></div><video id="hv" muted playsinline loop preload="auto" poster="media/krysha-poster.webp"></video></div>
+    <div class="vmedia" id="vmedia"><div class="poster"></div><video id="hv" muted playsinline loop preload="metadata" poster="media/krysha-poster.webp"></video></div>
     <canvas id="chan"></canvas>
   </div>
 
@@ -790,7 +808,7 @@ html.touch .atmo-bar{display:none}
 
   <div class="tblock slot slot-hero" aria-hidden="true"><div class="h1">Пар</div><p>Русская баня в Томске: жаркая парная, горячий чан и угли в мангале на своём дворе.</p></div>
   <div class="tblock slot slot-loader" aria-hidden="true"><div class="h1">Пар</div><p>Русская баня в Томске: жаркая парная, горячий чан и угли в мангале на своём дворе.</p></div>
-  <div class="tblock tlive" id="title"><h1>Пар</h1><p>Русская баня в Томске: жаркая парная, горячий чан и угли в мангале на своём дворе.</p></div>
+  <div class="tblock tlive" id="title"><h1><span class="vh">Жар да Пар: русские бани в Томске. </span>Пар</h1><p>Русская баня в Томске: жаркая парная, горячий чан и угли в мангале на своём дворе.</p></div>
 
   <a class="side hdisc btn" id="hdisc" href="#booking">Забронировать</a>
   <a class="side htel" id="htel" href="tel:+79234329252" aria-label="Позвонить: +7 923 432-92-52"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>+7 923 432-92-52</span></a>
@@ -829,6 +847,7 @@ html.touch .atmo-bar{display:none}
 <canvas class="puff" id="puff" aria-hidden="true"></canvas>
 <p class="puff-hint" id="puffHint" aria-hidden="true">Нажмите в любом месте, чтобы поддать пару</p>
 <div class="forest" id="forest" aria-hidden="true"><div class="forest-in" id="forestIn"><div class="fp"></div><video id="fogv" muted playsinline loop preload="none" poster="media/fog-poster.webp"></video></div></div>
+<div class="mbar" id="mbar"><a class="m-tel" href="tel:+79234329252">Позвонить</a><a class="m-bk" href="#booking">Забронировать</a></div>
 <main class="after">
   <section class="svc" id="services" aria-labelledby="svc-title">
     <header class="svc-head wrap" data-rv>
@@ -836,7 +855,7 @@ html.touch .atmo-bar{display:none}
       <p class="lead">Две бани на выбор: на 8 и на 12 гостей. У каждой собственный двор с мангалом, а горячий чан добавляется к любой из них.</p>
     </header>
     <article class="bath b8">
-      <figure class="ph-in" data-rv><img src="img/gis-35.webp" alt="Парная с деревянными полками и подсветкой" loading="lazy" decoding="async"></figure>
+      <figure class="ph-in" data-rv><img width="1400" height="1867" src="img/gis-35.webp" alt="Парная с деревянными полками и подсветкой" loading="lazy" decoding="async"></figure>
       <div class="bath-tx" data-rv>
         <h3 class="h3">Баня на 8 человек</h3>
         <p class="body">Для семьи и близких друзей. Собственный двор и мангал.</p>
@@ -845,7 +864,7 @@ html.touch .atmo-bar{display:none}
       </div>
     </article>
     <article class="bath b12">
-      <figure class="ph-in" data-rv><img src="img/banya-12.webp" alt="Парная большой бани: широкие полки, печь с камнями" loading="lazy" decoding="async"></figure>
+      <figure class="ph-in" data-rv><img width="1200" height="898" src="img/banya-12.webp" alt="Парная большой бани: широкие полки, печь с камнями" loading="lazy" decoding="async"></figure>
       <div class="bath-tx" data-rv>
         <h3 class="h3">Большая баня на 12 человек</h3>
         <p class="body">Для праздников и больших компаний: простор, свой двор и мангал.</p>
@@ -854,7 +873,7 @@ html.touch .atmo-bar{display:none}
       </div>
     </article>
     <article class="bath chan">
-      <figure class="ph-in"><img src="img/chan-citrus.webp" alt="Чан с цитрусами и хвоей" loading="lazy" decoding="async"></figure>
+      <figure class="ph-in"><img width="1200" height="900" src="img/chan-citrus.webp" alt="Чан с цитрусами и хвоей" loading="lazy" decoding="async"></figure>
       <div class="bath-tx" data-rv>
         <h3 class="h3">Чан</h3>
         <p class="body">Вода холодная, тёплая или горячая, как скажете.</p>
@@ -935,23 +954,23 @@ html.touch .atmo-bar{display:none}
           </div>
         </div>
       </div>
-      <figure class="ph-in" data-rv><img src="img/gis-10.webp" srcset="img/gis-10-s.webp 720w, img/gis-10.webp 1400w" sizes="(max-aspect-ratio:1/1) 100vw, 46vw" alt="Комната отдыха: деревянный стол, скамьи и камин" loading="lazy" decoding="async"></figure>
+      <figure class="ph-in" data-rv><img width="1400" height="1050" src="img/gis-10.webp" srcset="img/gis-10-s.webp 720w, img/gis-10.webp 1400w" sizes="(max-aspect-ratio:1/1) 100vw, 46vw" alt="Комната отдыха: деревянный стол, скамьи и камин" loading="lazy" decoding="async"></figure>
     </div>
   </section>
   <section class="atmo" id="atmo" aria-labelledby="atmo-title">
     <div class="atmo-sticky">
       <header class="atmo-head"><h2 class="h2" id="atmo-title">Пар, снег и угли</h2></header>
       <div class="atmo-track" id="atmoTrack">
-        <figure class="at at-w"><div class="at-ph"><img src="img/gis-37.webp" srcset="img/gis-37-s.webp 720w, img/gis-37.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Парная" loading="lazy" decoding="async"></div><figcaption><b>Парная</b><span>полки и печь</span></figcaption></figure>
-        <figure class="at at-t"><div class="at-ph"><img src="img/gis-24.webp" srcset="img/gis-24-s.webp 720w, img/gis-24.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Печь-каменка" loading="lazy" decoding="async"></div><figcaption><b>Печь-каменка</b><span>жар от дров</span></figcaption></figure>
-        <figure class="at at-n"><div class="at-ph"><img src="img/gis-05.webp" srcset="img/gis-05-s.webp 720w, img/gis-05.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Комната отдыха" loading="lazy" decoding="async"></div><figcaption><b>Комната отдыха</b><span>стол на компанию</span></figcaption></figure>
-        <figure class="at at-w"><div class="at-ph"><img src="img/gis-32.webp" srcset="img/gis-32-s.webp 720w, img/gis-32.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Чан зимой" loading="lazy" decoding="async"></div><figcaption><b>Чан зимой</b><span>двор в огнях</span></figcaption></figure>
-        <figure class="at at-t"><div class="at-ph"><img src="img/gis-33.webp" srcset="img/gis-33-s.webp 720w, img/gis-33.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Камин и дрова" loading="lazy" decoding="async"></div><figcaption><b>Камин и дрова</b><span>тепло до вечера</span></figcaption></figure>
-        <figure class="at at-n"><div class="at-ph"><img src="img/gis-07.webp" srcset="img/gis-07-s.webp 720w, img/gis-07.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Банные шапки" loading="lazy" decoding="async"></div><figcaption><b>Банные шапки</b><span>к лёгкому пару</span></figcaption></figure>
-        <figure class="at at-t"><div class="at-ph"><img src="img/gis-06.webp" srcset="img/gis-06-s.webp 720w, img/gis-06.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Гостиная" loading="lazy" decoding="async"></div><figcaption><b>Гостиная</b><span>диван и большой стол</span></figcaption></figure>
-        <figure class="at at-t"><div class="at-ph"><img src="img/gis-26.webp" srcset="img/gis-26-s.webp 720w, img/gis-26.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Обливное ведро" loading="lazy" decoding="async"></div><figcaption><b>Обливное ведро</b><span>после жара</span></figcaption></figure>
-        <figure class="at at-t"><div class="at-ph"><img src="img/gis-38.webp" srcset="img/gis-38-s.webp 720w, img/gis-38.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Мангал" loading="lazy" decoding="async"></div><figcaption><b>Мангал</b><span>ужин с дымком</span></figcaption></figure>
-        <figure class="at at-w"><div class="at-ph"><img src="img/atmo-dvor.webp" alt="Свой двор" loading="lazy" decoding="async"></div><figcaption><b>Свой двор</b><span>мангал и чан</span></figcaption></figure>
+        <figure class="at at-w"><div class="at-ph"><img width="1400" height="1050" src="img/gis-37.webp" srcset="img/gis-37-s.webp 720w, img/gis-37.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Парная" loading="lazy" decoding="async"></div><figcaption><b>Парная</b><span>полки и печь</span></figcaption></figure>
+        <figure class="at at-t"><div class="at-ph"><img width="1400" height="1867" src="img/gis-24.webp" srcset="img/gis-24-s.webp 720w, img/gis-24.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Печь-каменка" loading="lazy" decoding="async"></div><figcaption><b>Печь-каменка</b><span>жар от дров</span></figcaption></figure>
+        <figure class="at at-n"><div class="at-ph"><img width="1400" height="1867" src="img/gis-05.webp" srcset="img/gis-05-s.webp 720w, img/gis-05.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Комната отдыха" loading="lazy" decoding="async"></div><figcaption><b>Комната отдыха</b><span>стол на компанию</span></figcaption></figure>
+        <figure class="at at-w"><div class="at-ph"><img width="1400" height="1050" src="img/gis-32.webp" srcset="img/gis-32-s.webp 720w, img/gis-32.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Чан зимой" loading="lazy" decoding="async"></div><figcaption><b>Чан зимой</b><span>двор в огнях</span></figcaption></figure>
+        <figure class="at at-t"><div class="at-ph"><img width="1400" height="1867" src="img/gis-33.webp" srcset="img/gis-33-s.webp 720w, img/gis-33.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Камин и дрова" loading="lazy" decoding="async"></div><figcaption><b>Камин и дрова</b><span>тепло до вечера</span></figcaption></figure>
+        <figure class="at at-n"><div class="at-ph"><img width="1400" height="1867" src="img/gis-07.webp" srcset="img/gis-07-s.webp 720w, img/gis-07.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Банные шапки" loading="lazy" decoding="async"></div><figcaption><b>Банные шапки</b><span>к лёгкому пару</span></figcaption></figure>
+        <figure class="at at-t"><div class="at-ph"><img width="1400" height="1867" src="img/gis-06.webp" srcset="img/gis-06-s.webp 720w, img/gis-06.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Гостиная" loading="lazy" decoding="async"></div><figcaption><b>Гостиная</b><span>диван и большой стол</span></figcaption></figure>
+        <figure class="at at-t"><div class="at-ph"><img width="1400" height="1867" src="img/gis-26.webp" srcset="img/gis-26-s.webp 720w, img/gis-26.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Обливное ведро" loading="lazy" decoding="async"></div><figcaption><b>Обливное ведро</b><span>после жара</span></figcaption></figure>
+        <figure class="at at-t"><div class="at-ph"><img width="1400" height="1867" src="img/gis-38.webp" srcset="img/gis-38-s.webp 720w, img/gis-38.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Мангал" loading="lazy" decoding="async"></div><figcaption><b>Мангал</b><span>ужин с дымком</span></figcaption></figure>
+        <figure class="at at-w"><div class="at-ph"><img width="754" height="566" src="img/atmo-dvor.webp" alt="Свой двор" loading="lazy" decoding="async"></div><figcaption><b>Свой двор</b><span>мангал и чан</span></figcaption></figure>
       </div>
       <div class="atmo-bar" aria-hidden="true"><span id="atmoBar"></span></div>
     </div>
@@ -966,7 +985,7 @@ html.touch .atmo-bar{display:none}
         </div>
       </header>
       <div class="pano" id="pano" data-rv>
-        <img class="pano-fb" id="panoFb" src="img/banya-12.webp" alt="Парная: широкие полки, печь с камнями и кирпичная кладка" loading="lazy" decoding="async">
+        <img width="1200" height="898" class="pano-fb" id="panoFb" src="img/banya-12.webp" alt="Парная: широкие полки, печь с камнями и кирпичная кладка" loading="lazy" decoding="async">
       </div>
       <p class="pano-hint" id="panoHint">Потяните картинку мышью или пальцем, чтобы оглядеться.</p>
     </div>
@@ -975,7 +994,7 @@ html.touch .atmo-bar{display:none}
     <div class="wrap visit-in">
       <header class="visit-side" data-rv>
         <h2 class="h2" id="visit-title">Пять шагов до пара</h2>
-        <figure class="ph-in"><img src="img/gis-14.webp" srcset="img/gis-14-s.webp 720w, img/gis-14.webp 1400w" sizes="400px" alt="Войлочная банная шапка с вышивкой «Кто парится, 100 лет не старится»" loading="lazy" decoding="async"></figure>
+        <figure class="ph-in"><img width="1400" height="1867" src="img/gis-14.webp" srcset="img/gis-14-s.webp 720w, img/gis-14.webp 1400w" sizes="400px" alt="Войлочная банная шапка с вышивкой «Кто парится, 100 лет не старится»" loading="lazy" decoding="async"></figure>
       </header>
       <div class="vline" id="vline">
         <span class="vl-track" aria-hidden="true"><span class="vl-fill" id="vfill"></span></span>
@@ -1098,6 +1117,17 @@ html.touch .atmo-bar{display:none}
       </div>
     </div>
   </section>
+  <section class="where" id="where" aria-labelledby="where-title">
+    <div class="wrap">
+      <h2 class="h2" id="where-title" data-rv>Как добраться</h2>
+      <p class="lead" data-rv>Банный комплекс «Жар да Пар» в Томске. Точный адрес, схему проезда и режим работы подскажет администратор, а на карте нас можно найти по названию.</p>
+      <div class="where-btns" data-rv>
+        <a class="btn line" href="https://2gis.ru/tomsk/search/%D0%96%D0%B0%D1%80%20%D0%B4%D0%B0%20%D0%9F%D0%B0%D1%80" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+        <a class="btn line" href="https://yandex.ru/maps/67/tomsk/search/%D0%96%D0%B0%D1%80%20%D0%B4%D0%B0%20%D0%9F%D0%B0%D1%80/" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+        <a class="btn line" href="tel:+79234329252">Позвонить: +7 923 432-92-52</a>
+      </div>
+    </div>
+  </section>
   <section class="gift" id="gift" aria-labelledby="gift-title">
     <div class="wrap gift-in">
       <div class="cert-wrap" data-rv>
@@ -1180,7 +1210,7 @@ html.touch .atmo-bar{display:none}
           <a class="btn" href="#booking">Забронировать баню</a>
         </div>
         <nav class="foot-nav" aria-label="Разделы">
-          <a href="#about">Наш ритуал</a><a href="#services">Бани и цены</a><a href="#quiz">Подбор вечера</a><a href="#atmo">Фотографии</a><a href="#booking">Бронь</a><a href="#gift">Сертификат</a><a href="#rules">Правила</a><a href="#faq">Вопросы</a>
+          <a href="#about">Наш ритуал</a><a href="#services">Бани и цены</a><a href="#quiz">Подбор вечера</a><a href="#atmo">Фотографии</a><a href="#booking">Бронь</a><a href="#gift">Сертификат</a><a href="#where">Как добраться</a><a href="#rules">Правила</a><a href="#faq">Вопросы</a>
         </nav>
       </div>
       <div class="foot-word" aria-hidden="true"><span data-rv data-rvd="0.00">Ж</span><span data-rv data-rvd="0.35">а</span><span data-rv data-rvd="0.70">р</span><span data-rv data-rvd="1.05">&nbsp;</span><span data-rv data-rvd="1.40">д</span><span data-rv data-rvd="1.75">а</span><span data-rv data-rvd="2.10">&nbsp;</span><span data-rv data-rvd="2.45">П</span><span data-rv data-rvd="2.80">а</span><span data-rv data-rvd="3.15">р</span></div>
@@ -1427,7 +1457,7 @@ let lenis = null, hintDone = false, hintT = 0;
 /* phones scroll natively (smoothest possible); a mouse wheel gets a light, responsive inertia */
 ROOT.classList.add('lock');
 if (!RM && !TOUCH) {
-  const sc = document.createElement('script'); sc.src = 'https://unpkg.com/lenis@1.1.13/dist/lenis.min.js'; sc.async = true;
+  const sc = document.createElement('script'); sc.src = 'lenis.min.js'; sc.async = true;
   sc.onload = () => { try { lenis = new Lenis({ lerp: .11, wheelMultiplier: 1, smoothWheel: true }); if (!introDone || $('#mnu').classList.contains('open')) lenis.stop(); } catch (e) { lenis = null; } };
   document.head.appendChild(sc);
 }
@@ -2280,6 +2310,19 @@ document.addEventListener('click', e => {
   if (lenis) lenis.scrollTo(y, { duration: 1.3 }); else scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
 });
 requestAnimationFrame(loop);
+})();
+
+/* review fixes: garland only over the first screen; bottom call bar on phones */
+(function () {
+  const root = document.documentElement, bar = document.getElementById('mbar'), bk = document.getElementById('booking');
+  let bkVisible = false;
+  if (bk && 'IntersectionObserver' in window) new IntersectionObserver(e => { bkVisible = e[0].isIntersecting; upd(); }).observe(bk);
+  function upd() {
+    const y = window.scrollY || 0, h = window.innerHeight || 800;
+    root.classList.toggle('garland-off', y > h * .6);
+    if (bar) bar.classList.toggle('on', y > h * .9 && !bkVisible);
+  }
+  addEventListener('scroll', upd, { passive: true }); upd();
 })();
 </script>
 </body>
