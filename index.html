@@ -1367,8 +1367,9 @@ let geoDirty = true;
 function geometry() {
   GEO.after = docTop(afterEl); GEO.svc = docTop(svcEl); GEO.navH = navEl.offsetHeight;
   GEO.vTop = docTop(vline); GEO.vH = vline.offsetHeight || 1;
-  GEO.atmo = docTop(atmoEl); GEO.atmoH = atmoEl.offsetHeight; GEO.pano = docTop(panoEl); GEO.panoH = panoEl.offsetHeight;
-  GEO.doc = ROOT.scrollHeight; const gf = $('#gift'); GEO.gift = docTop(gf); GEO.giftH = gf.offsetHeight;
+  GEO.atmo = atmoEl ? docTop(atmoEl) : 0; GEO.atmoH = atmoEl ? atmoEl.offsetHeight : 0;
+  GEO.pano = panoEl ? docTop(panoEl) : 1e6; GEO.panoH = panoEl ? panoEl.offsetHeight : 0;
+  GEO.doc = ROOT.scrollHeight; const gf = $('#gift'); GEO.gift = gf ? docTop(gf) : 1e6; GEO.giftH = gf ? gf.offsetHeight : 0;
   for (const v of RV) v.top = docTop(v.host);
   for (const n of vsteps) n.y = docTop(n.node) + n.node.offsetHeight / 2;
   geoDirty = true;
@@ -1389,7 +1390,7 @@ function applyReveal(s) {
   const fl = ft < 1; if (fl !== full) { full = fl; forest.classList.toggle('full', fl); }
   const sv = at > -2; if (sv !== stVis) { stVis = sv; stage.style.visibility = sv ? '' : 'hidden'; }
   const cv = s > .9 * H; if (cv !== cov) { cov = cv; stage.classList.toggle('cov', cv); }
-  const cl = s + H > GEO.gift && s < GEO.gift + GEO.giftH; if (cl !== cLive) { cLive = cl; certEl.classList.toggle('live', cl); }
+  const cl = s + H > GEO.gift && s < GEO.gift + GEO.giftH; if (cl !== cLive) { cLive = cl; if (certEl) certEl.classList.toggle('live', cl); }
   /* visit timeline: ember line fills, nodes ignite */
   const mark = s + H * .62;
   if (mark > GEO.vTop - H && s < GEO.vTop + GEO.vH + H) {
@@ -2081,6 +2082,8 @@ ATM.size(); geometry();
 /* ============ WOW: look inside (three.js, loaded on demand) ============ */
 const PANO = (() => {
   const box = $('#pano'), fb = $('#panoFb'); let begun = false, ready = false, R3 = null, calm = 0, pS = 0, acc = 0;
+  // The panorama section is optional and may be removed from the page.
+  if (!box || !fb) return { frame() {} };
   /* REAL 360° TOUR: put the owner's equirectangular panorama (2:1, e.g. 4096×2048) into the media folder
      and list it here as { name: 'Баня на 8', src: 'path to the file' }. Tabs and full rotation appear by themselves. */
   const TOUR360 = [];
@@ -2248,7 +2251,9 @@ document.querySelectorAll('[data-preset]').forEach(a => a.addEventListener('clic
 
 (function gift() {
   const sum = $('#certSum'), to = $('#certTo'), inTo = $('#g-to'), form = $('#giftForm'), done = $('#giftDone'), err = $('#gErr');
-  const val = () => +document.querySelector('input[name="gsum"]:checked').value;
+  // Gift certificate UI is optional; skip its handlers when the section is removed.
+  if (!sum || !to || !inTo || !form || !done || !err) return;
+  const val = () => +(document.querySelector('input[name="gsum"]:checked')?.value || 5000);
   const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
   document.querySelectorAll('input[name="gsum"]').forEach(r => r.addEventListener('change', () => { sum.innerHTML = fmt(val()).replace('₽', '<span class="rub">₽</span>'); sum.animate([{ transform: 'scale(.85)', opacity: .3 }, { transform: 'scale(1)', opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)' }); }));
   inTo.addEventListener('input', () => { to.textContent = inTo.value.trim() || 'самого дорогого человека'; });
@@ -2310,6 +2315,18 @@ requestAnimationFrame(loop);
   }
   addEventListener('scroll', upd, { passive: true }); upd();
 })();
+</script>
+
+<script>
+/* Safety net: never leave the document scroll-locked if an animation or optional script fails to initialize. */
+window.setTimeout(function () {
+  var root = document.documentElement;
+  if (root.classList.contains('lock')) {
+    root.classList.remove('lock');
+    var stage = document.getElementById('stage');
+    if (stage) { stage.classList.remove('pre'); stage.classList.add('seen'); }
+  }
+}, 2600);
 </script>
 </body>
 </html>
