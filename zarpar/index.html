@@ -623,6 +623,34 @@ select:focus,.bk-form input:focus,.bk-form textarea:focus,#giftForm input:focus{
 .foot-base{margin:20px 0 0;font-size:14px;line-height:1.4;color:var(--t3)}
 @media (hover:hover){ .foot-nav a:hover{color:var(--amber)} }
 
+
+/* additional on-site items */
+.extras{padding-block:calc(88*var(--u));}
+.extras-in{max-width:calc(1080*var(--u));margin-inline:auto;}
+.extras-head{margin-bottom:calc(32*var(--u));}
+.extras-note{margin:calc(18*var(--u)) 0 0;font-family:var(--text);font-size:max(16px,calc(18*var(--u)));line-height:1.5;color:var(--t2);max-width:62ch;text-shadow:var(--ts2);}
+.extras-sheet{margin:0 auto;max-width:calc(720*var(--u));padding:clamp(10px,calc(18*var(--u)),24px);background:#24170f;border:1px solid rgba(227,160,74,.35);box-shadow:0 24px 60px rgba(0,0,0,.32);}
+.extras-sheet img{display:block;width:100%;height:auto;}
+/* reviews */
+.reviews{padding-block:calc(88*var(--u));background:linear-gradient(180deg,transparent,rgba(8,6,5,.34),transparent);}
+.reviews-in{max-width:calc(1080*var(--u));margin-inline:auto;display:grid;grid-template-columns:1fr minmax(260px,.78fr);gap:calc(56*var(--u));align-items:center;}
+.reviews-copy .lead{margin-top:calc(20*var(--u));}
+.reviews-card{padding:clamp(24px,calc(36*var(--u)),48px);border:1px solid var(--line2);background:linear-gradient(145deg,rgba(243,231,213,.09),rgba(243,231,213,.025));box-shadow:0 18px 48px rgba(0,0,0,.2);}
+.reviews-mark{font:400 calc(34*var(--u))/1 var(--disp);color:var(--amber);letter-spacing:.08em;}
+.reviews-card p{margin:18px 0 24px;font:italic 400 max(16px,calc(18*var(--u)))/1.5 var(--text);color:var(--t2);}
+.reviews-actions{display:flex;flex-wrap:wrap;gap:12px;}
+.reviews-actions .btn{min-width:0;}
+@media (max-aspect-ratio:1/1){
+ .extras{padding-block:calc(64*var(--u));}
+ .extras-head{margin-bottom:24px;}
+ .extras-sheet{max-width:100%;padding:8px;}
+ .reviews{padding-block:calc(64*var(--u));}
+ .reviews-in{grid-template-columns:1fr;gap:28px;}
+ .reviews-mark{font-size:calc(29*var(--u));}
+ .reviews-actions{display:grid;}
+ .reviews-actions .btn{width:100%;}
+}
+
 /* reveals: visible without scripts */
 html.js [data-rv]{opacity:0;transform:translate3d(0,40px,0);transition:opacity .7s var(--ease) var(--rvd,0ms),transform .9s var(--ease) var(--rvd,0ms)}
 html.js [data-rv].in{opacity:1;transform:none}
@@ -759,7 +787,7 @@ html.touch .atmo-bar{display:none}
   </header>
 <div class="mnu" id="mnu" aria-hidden="true">
   <nav aria-label="Меню">
-    <a href="#about">Наш ритуал</a><a href="#services">Бани и цены</a><a href="#quiz">Подбор вечера</a><a href="#atmo">Фотографии</a><a href="#booking">Бронь</a><a href="#gift">Сертификат</a><a href="#rules">Правила</a><a href="#faq">Вопросы</a>
+    <a href="#about">Наш ритуал</a><a href="#services">Бани и цены</a><a href="#quiz">Подбор вечера</a><a href="#atmo">Фотографии</a><a href="#booking">Бронь</a><a href="#gift">Сертификат</a><a href="#rules">Правила</a><a href="#faq">Вопросы</a><a href="#extras">Банные мелочи</a><a href="#reviews">Отзывы</a>
   </nav>
 </div>
 <div id="stage" class="pre">
@@ -899,6 +927,17 @@ html.touch .atmo-bar{display:none}
         <li><b>1 скидка</b><span>скидки не суммируются, действует наибольшая</span></li>
       </ul>
       <p class="days-note">Цены в рублях за час. Будни с понедельника по четверг, выходные с пятницы по воскресенье.</p>
+    </div>
+  </section>
+  <section class="extras" id="extras" aria-labelledby="extras-title">
+    <div class="extras-in">
+      <header class="extras-head" data-rv>
+        <h2 class="h2" id="extras-title">Банные мелочи</h2>
+        <p class="extras-note">Приятные мелочи, которые вы можете приобрести на месте. Если потребуется запарить веник, напишите, пожалуйста, заранее.</p>
+      </header>
+      <figure class="extras-sheet" data-rv>
+        <img src="img/additional-menu.webp" width="853" height="1280" alt="Прайс-лист: банные принадлежности, напитки, закуски и уголь" loading="lazy" decoding="async">
+      </figure>
     </div>
   </section>
   <section class="quiz" id="quiz" aria-labelledby="quiz-title">
@@ -1171,6 +1210,23 @@ html.touch .atmo-bar{display:none}
       </div>
     </div>
   </section>
+  <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="reviews-in">
+      <div class="reviews-copy" data-rv>
+        <h2 class="h2" id="reviews-title">Отзывы наших клиентов</h2>
+        <p class="lead">Нам важно, чтобы каждый отдых запоминался теплом и хорошим паром. Почитайте впечатления гостей и поделитесь своими в 2ГИС.</p>
+      </div>
+      <div class="reviews-card" data-rv>
+        <div class="reviews-mark" aria-hidden="true">2ГИС</div>
+        <p>Честные отзывы, оценки и рекомендации гостей — в нашей карточке на 2ГИС.</p>
+        <div class="reviews-actions">
+          <a class="btn" href="https://go.2gis.com/D6445" target="_blank" rel="noopener">Читать отзывы</a>
+          <a class="btn line" href="https://go.2gis.com/D6445" target="_blank" rel="noopener">Оставить отзыв</a>
+        </div>
+        <!-- Официальный виджет 2ГИС: вставить сюда код из кабинета 2ГИС Бизнес → Моя компания → Отзывы → «Виджет с рейтингом на сайт». -->
+      </div>
+    </div>
+  </section>
   <footer class="foot">
     <div class="wrap">
       <div class="foot-top">
@@ -1180,7 +1236,7 @@ html.touch .atmo-bar{display:none}
           <a class="btn" href="#booking">Забронировать баню</a>
         </div>
         <nav class="foot-nav" aria-label="Разделы">
-          <a href="#about">Наш ритуал</a><a href="#services">Бани и цены</a><a href="#quiz">Подбор вечера</a><a href="#atmo">Фотографии</a><a href="#booking">Бронь</a><a href="#gift">Сертификат</a><a href="#rules">Правила</a><a href="#faq">Вопросы</a>
+          <a href="#about">Наш ритуал</a><a href="#services">Бани и цены</a><a href="#quiz">Подбор вечера</a><a href="#atmo">Фотографии</a><a href="#booking">Бронь</a><a href="#gift">Сертификат</a><a href="#rules">Правила</a><a href="#faq">Вопросы</a><a href="#extras">Банные мелочи</a><a href="#reviews">Отзывы</a>
         </nav>
       </div>
       <div class="foot-word" aria-hidden="true"><span data-rv data-rvd="0.00">Ж</span><span data-rv data-rvd="0.35">а</span><span data-rv data-rvd="0.70">р</span><span data-rv data-rvd="1.05">&nbsp;</span><span data-rv data-rvd="1.40">д</span><span data-rv data-rvd="1.75">а</span><span data-rv data-rvd="2.10">&nbsp;</span><span data-rv data-rvd="2.45">П</span><span data-rv data-rvd="2.80">а</span><span data-rv data-rvd="3.15">р</span></div>
