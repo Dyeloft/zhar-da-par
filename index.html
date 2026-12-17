@@ -10,11 +10,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Жар да Пар: русские бани и чан в Томске">
 <meta property="og:description" content="Бани на 8 и 12 гостей, горячий чан и мангал на своём дворе. Цены от 1 200 ₽ в час.">
-<meta property="og:image" content="https://dyeloft.github.io/zhar-da-par-site/og.jpg?v=4">
-<meta property="og:url" content="https://dyeloft.github.io/zhar-da-par-site/">
-<link rel="canonical" href="https://dyeloft.github.io/zhar-da-par-site/">
+<meta property="og:image" content="https://dyeloft.github.io/zhar-da-par/og.jpg?v=4">
+<meta property="og:url" content="https://dyeloft.github.io/zhar-da-par/">
+<link rel="canonical" href="https://dyeloft.github.io/zhar-da-par/">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","additionalType":"https://schema.org/PublicBath","name":"Жар да Пар","telephone":"+7-923-432-92-52","description":"Русские бани на 8 и 12 гостей, горячий чан, собственный двор с мангалом у каждой бани.","priceRange":"1200–1700 ₽/час","image":"https://dyeloft.github.io/zhar-da-par-site/og.jpg?v=4","url":"https://dyeloft.github.io/zhar-da-par-site/","makesOffer":[{"@type":"Offer","name":"Баня на 8 человек","price":"1200","priceCurrency":"RUB","unitText":"час"},{"@type":"Offer","name":"Баня на 12 человек","price":"1400","priceCurrency":"RUB","unitText":"час"},{"@type":"Offer","name":"Чан","price":"2500","priceCurrency":"RUB"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","additionalType":"https://schema.org/PublicBath","name":"Жар да Пар","telephone":"+7-923-432-92-52","description":"Русские бани на 8 и 12 гостей, горячий чан, собственный двор с мангалом у каждой бани.","priceRange":"1200–1700 ₽/час","image":"https://dyeloft.github.io/zhar-da-par/og.jpg?v=4","url":"https://dyeloft.github.io/zhar-da-par/","makesOffer":[{"@type":"Offer","name":"Баня на 8 человек","price":"1200","priceCurrency":"RUB","unitText":"час"},{"@type":"Offer","name":"Баня на 12 человек","price":"1400","priceCurrency":"RUB","unitText":"час"},{"@type":"Offer","name":"Чан","price":"2500","priceCurrency":"RUB"}]}</script>
 <link rel="preload" href="fonts/inter-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ruslan-display-400-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/old-standard-tt-400-cyr.woff2" as="font" type="font/woff2" crossorigin>
@@ -786,6 +786,61 @@ img{height:auto}
   .mbar .m-bk{background:#8f2a22;color:#fff}
   .foot{padding-bottom:84px}
 }
+
+/* --- centered hero + subtle winter atmosphere --- */
+#note,#award,#pcard{display:none!important}
+.tlive,.slot-loader{
+  left:50%!important;top:40%!important;transform:translateX(-50%)!important;
+  width:min(520px,calc(100vw - 40px));text-align:center;
+}
+.tblock{width:min(520px,calc(100vw - 40px));text-align:center}
+.tblock p{max-width:34ch;margin:18px auto 0}
+.hcrest{
+  left:50%!important;top:8%!important;transform:translateX(-50%);
+  width:clamp(150px,13vw,205px)!important;
+}
+.hdisc{
+  left:50%!important;top:66%!important;transform:translateX(-50%)!important;
+}
+.htel{
+  left:50%!important;top:calc(66% + 62px)!important;transform:translateX(-50%)!important;
+}
+.winter-snow{
+  position:absolute;inset:0;z-index:8;overflow:hidden;pointer-events:none;
+  opacity:.34;contain:paint;
+}
+.winter-snow::before,.winter-snow::after{
+  content:"";position:absolute;inset:-100% 0 0;
+  background-repeat:repeat;
+  will-change:transform;
+}
+.winter-snow::before{
+  background-image:
+    radial-gradient(2px 2px at 24px 36px,rgba(255,255,255,.9) 98%,transparent),
+    radial-gradient(1.5px 1.5px at 110px 90px,rgba(255,255,255,.75) 98%,transparent),
+    radial-gradient(2px 2px at 170px 145px,rgba(255,255,255,.7) 98%,transparent);
+  background-size:220px 220px;
+  animation:winter-fall 24s linear infinite;
+}
+.winter-snow::after{
+  background-image:
+    radial-gradient(3px 3px at 48px 70px,rgba(255,255,255,.8) 98%,transparent),
+    radial-gradient(2px 2px at 150px 180px,rgba(255,255,255,.7) 98%,transparent);
+  background-size:290px 290px;
+  opacity:.65;animation:winter-fall 36s linear infinite;
+}
+@keyframes winter-fall{to{transform:translate3d(0,100%,0)}}
+@media (max-aspect-ratio:1/1){
+  .tlive,.slot-loader{top:39%!important}
+  .hcrest{top:7%!important;width:clamp(142px,28vw,172px)!important}
+  .hdisc{top:67%!important}
+  .htel{top:calc(67% + 60px)!important}
+  .winter-snow{opacity:.25}
+}
+@media (prefers-reduced-motion:reduce){
+  .winter-snow::before,.winter-snow::after{animation:none}
+}
+
 </style>
 <noscript><style>#stage.pre .side{opacity:1}#stage .vid{opacity:1}</style></noscript>
 </head>
@@ -815,6 +870,7 @@ img{height:auto}
     <div class="vmedia" id="vmedia"><div class="poster"></div><video id="hv" muted playsinline loop preload="metadata" poster="media/krysha-poster.webp"></video></div>
     <canvas id="chan"></canvas>
   </div>
+  <div class="winter-snow" aria-hidden="true"></div>
 
 
   <div class="side note" id="note"><p>Пять бань. У каждой свой двор и мангал.</p></div>
@@ -865,7 +921,7 @@ img{height:auto}
       <a class="tlink" href="#services">Бани и цены</a>
     </article>
     <a class="tile" id="tileL" href="#services" aria-label="Парная на дровах">
-      <div class="ph" style="background-image:url(img/gis-36.webp);background-position:50% 80%"></div>
+      <div class="ph" style="background-image:url(img/ritual-main.webp);background-position:50% 50%"></div>
     </a>
     <a class="tile" id="tileR" href="#services" aria-label="Чаны под открытым небом">
       <div class="ph" style="background-image:url(img/ritual-chan.webp);background-position:72% 42%"></div>
@@ -1007,7 +1063,7 @@ img{height:auto}
         <figure class="at at-n"><div class="at-ph"><img width="1400" height="1867" src="img/gis-05.webp" srcset="img/gis-05-s.webp 720w, img/gis-05.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Комната отдыха" loading="lazy" decoding="async"></div><figcaption><b>Комната отдыха</b><span>стол на компанию</span></figcaption></figure>
         <figure class="at at-w"><div class="at-ph"><img width="1400" height="1050" src="img/gis-32.webp" srcset="img/gis-32-s.webp 720w, img/gis-32.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Чан зимой" loading="lazy" decoding="async"></div><figcaption><b>Чан зимой</b><span>двор в огнях</span></figcaption></figure>
         <figure class="at at-t"><div class="at-ph"><img width="1400" height="1867" src="img/gis-33.webp" srcset="img/gis-33-s.webp 720w, img/gis-33.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Камин и дрова" loading="lazy" decoding="async"></div><figcaption><b>Камин и дрова</b><span>тепло до вечера</span></figcaption></figure>
-        <figure class="at at-n"><div class="at-ph"><img width="1400" height="1867" src="img/gis-07.webp" srcset="img/gis-07-s.webp 720w, img/gis-07.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Банные шапки" loading="lazy" decoding="async"></div><figcaption><b>Банные шапки</b><span>к лёгкому пару</span></figcaption></figure>
+        <figure class="at at-n"><div class="at-ph"><img width="1313" height="962" src="img/season-hats.webp" srcset="img/season-hats-720.webp 720w, img/season-hats.webp 1313w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Войлочные банные шапки на деревянных крючках" loading="lazy" decoding="async"></div><figcaption><b>Банные шапки</b><span>к лёгкому пару</span></figcaption></figure>
         <figure class="at at-t"><div class="at-ph"><img width="1400" height="1867" src="img/gis-06.webp" srcset="img/gis-06-s.webp 720w, img/gis-06.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Гостиная" loading="lazy" decoding="async"></div><figcaption><b>Гостиная</b><span>диван и большой стол</span></figcaption></figure>
         <figure class="at at-t"><div class="at-ph"><img width="1400" height="1867" src="img/gis-26.webp" srcset="img/gis-26-s.webp 720w, img/gis-26.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Обливное ведро" loading="lazy" decoding="async"></div><figcaption><b>Обливное ведро</b><span>после жара</span></figcaption></figure>
         <figure class="at at-t"><div class="at-ph"><img width="1400" height="1867" src="img/gis-38.webp" srcset="img/gis-38-s.webp 720w, img/gis-38.webp 1400w" sizes="(max-aspect-ratio:1/1) 80vw, 40vw" alt="Мангал" loading="lazy" decoding="async"></div><figcaption><b>Мангал</b><span>ужин с дымком</span></figcaption></figure>
