@@ -975,6 +975,46 @@ html.touch .atmo-bar{display:none}
 }
 
 </style>
+<style>
+
+/* Booking UI refresh: keep date + start/end selectors, remove the unreliable hour strips */
+#av,
+#avLegend {
+  display: none !important;
+}
+.bk-row:not(.tg) {
+  margin-top: 6px;
+}
+.bk-row:not(.tg) .bk-f {
+  min-width: 0;
+}
+.bk-row:not(.tg) select {
+  min-height: 56px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 680px) {
+  .bk-row:not(.tg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .bk-row:not(.tg) .bk-f:last-child {
+    grid-column: 1 / -1;
+  }
+  .bk-row:not(.tg) .step {
+    min-height: 56px;
+  }
+}
+@media (max-width: 380px) {
+  .bk-row:not(.tg) {
+    gap: 9px;
+  }
+  .bk-row:not(.tg) select {
+    padding-left: 12px;
+    font-size: 16px;
+  }
+}
+
+</style>
 </head>
 <body>
 <div id="spacer" data-anchor="top"><span id="top" aria-hidden="true"></span></div>
@@ -1254,7 +1294,7 @@ html.touch .atmo-bar{display:none}
     <div class="wrap">
       <header class="book-head" data-rv>
         <h2 class="h2" id="book-title">Выберите вечер</h2>
-        <p class="lead">В календаре цена часа и свободное время каждой бани. Итог и предоплата пересчитываются вместе со скидками.</p>
+        <p class="lead">Выберите дату, баню и удобное время. Стоимость и предоплата рассчитаются автоматически.</p>
       </header>
       <div class="bk" data-rv>
         <div class="bk-main">
@@ -1279,7 +1319,7 @@ html.touch .atmo-bar{display:none}
               <div class="av-top"><b id="avTitle"></b><span id="avState"></span></div>
               <div class="av-row" data-b="8"><p><b>Бани на 8</b><span></span></p><div class="av-hrs"></div></div>
               <div class="av-row" data-b="12"><p><b>Большие бани на 12</b><span></span></p><div class="av-hrs"></div></div>
-              <p class="av-hint">Нажмите час начала, затем последний час: например, 15 и 19 значат с 15:00 до 20:00. Пунктир: мало времени до следующей брони или до закрытия. Уборка уже учтена.</p>
+              <p class="av-hint">Выберите время начала и окончания в полях ниже.</p>
             </div>
           </div>
           <div class="bk-row">
