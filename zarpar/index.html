@@ -838,11 +838,144 @@ html.touch .atmo-bar{display:none}
 .social-link:hover{transform:translateY(-2px);background:rgba(20,17,15,.78);box-shadow:inset 0 0 0 1px currentColor}
 @media (max-aspect-ratio:1/1){.social-links{right:60px;gap:5px}.social-link{width:29px;height:29px}.social-link svg{width:16px;height:16px}}
 @media (max-width:360px){.social-links{right:62px;gap:3px}.social-link{width:26px;height:26px}.social-link svg{width:14px;height:14px}}
-/* Slightly lift the hero actions while preserving the existing layout. */
-#stage .hdisc{top:55.5%!important}
-#stage .htel{top:calc(55.5% + 64px)!important}
-@media (max-aspect-ratio:1/1){#stage .hdisc{top:28.5%!important}#stage .htel{top:calc(28.5% + 60px)!important}}
-</style></head>
+
+</style><style>
+
+/* Responsive first-screen repair: independent layout for portrait devices */
+@media (max-aspect-ratio: 1/1) {
+  #spacer { height: 100vh; height: 100svh; }
+  #stage { height: 100vh; height: 100svh; }
+
+  #stage .tlive,
+  #stage .slot-hero,
+  #stage .slot-loader {
+    left: 50% !important;
+    top: clamp(35%, 38vh, 41%) !important;
+    width: min(560px, calc(100vw - 36px)) !important;
+    max-width: calc(100vw - 36px);
+    transform: translateX(-50%) !important;
+    text-align: center;
+  }
+
+  #stage .tlive p,
+  #stage .slot-hero p,
+  #stage .slot-loader p {
+    width: auto !important;
+    max-width: 36ch;
+    margin: 12px auto 0 !important;
+    font-size: clamp(16px, 3.8vw, 20px) !important;
+    line-height: 1.42 !important;
+    text-wrap: balance;
+  }
+
+  #stage .hcrest {
+    left: 50% !important;
+    top: clamp(6%, 8vh, 10%) !important;
+    width: clamp(145px, 31vw, 190px) !important;
+    transform: translateX(-50%) !important;
+  }
+
+  #stage .hdisc {
+    left: 50% !important;
+    top: clamp(58%, 61vh, 64%) !important;
+    width: min(350px, calc(100vw - 48px));
+    min-width: 0;
+    min-height: clamp(50px, 6.5vh, 60px);
+    padding: 12px 18px;
+    white-space: normal;
+    text-align: center;
+    transform: translateX(-50%) !important;
+    box-sizing: border-box;
+  }
+
+  #stage .htel {
+    left: 50% !important;
+    top: clamp(69%, 72vh, 75%) !important;
+    width: min(350px, calc(100vw - 48px));
+    min-width: 0;
+    min-height: 50px;
+    padding: 0 12px;
+    gap: 9px;
+    font-size: clamp(15px, 4vw, 18px);
+    white-space: nowrap;
+    transform: translateX(-50%) !important;
+    box-sizing: border-box;
+  }
+
+  #stage .winter-snow { opacity: .24; }
+}
+
+@media (min-aspect-ratio: 1/1) and (min-width: 700px) {
+  .social-links { right: calc(90 * var(--u)); }
+}
+
+/* Very narrow phones: preserve all four messenger shortcuts without header collisions */
+@media (max-width: 380px) {
+  .logo {
+    left: 10px !important;
+    gap: 5px !important;
+    font-size: clamp(12px, 4vw, 15px) !important;
+    letter-spacing: .025em !important;
+  }
+  .logo-shield { height: 36px !important; min-height: 0 !important; }
+  .social-links {
+    right: 54px !important;
+    gap: 3px !important;
+  }
+  .social-link { width: 25px !important; height: 25px !important; }
+  .social-link svg { width: 14px !important; height: 14px !important; }
+  .menu { right: 5px !important; width: 40px !important; }
+}
+
+/* Short landscape phones */
+@media (orientation: landscape) and (max-height: 500px) {
+  .social-links { right: 52px !important; gap: 3px !important; }
+  .social-link { width: 26px !important; height: 26px !important; }
+  .social-link svg { width: 14px !important; height: 14px !important; }
+  .menu { right: 5px !important; width: 40px !important; }
+  #spacer { height: 100vh; }
+  #stage { height: 100vh; }
+  #stage .hcrest {
+    left: 50% !important;
+    top: 4% !important;
+    width: clamp(105px, 22vh, 135px) !important;
+    transform: translateX(-50%) !important;
+  }
+  #stage .tlive,
+  #stage .slot-hero,
+  #stage .slot-loader {
+    left: 50% !important;
+    top: 42% !important;
+    width: min(520px, calc(100vw - 32px)) !important;
+    transform: translateX(-50%) !important;
+    text-align: center;
+  }
+  #stage .tlive p,
+  #stage .slot-hero p,
+  #stage .slot-loader p {
+    max-width: 42ch;
+    margin: 8px auto 0 !important;
+    font-size: clamp(14px, 3.2vh, 17px) !important;
+    line-height: 1.3 !important;
+  }
+  #stage .hdisc {
+    left: 50% !important;
+    top: 72% !important;
+    min-width: 0;
+    transform: translateX(-50%) !important;
+  }
+  #stage .htel {
+    left: 50% !important;
+    top: 88% !important;
+    min-width: 0;
+    min-height: 40px;
+    font-size: 14px;
+    transform: translateX(-50%) !important;
+  }
+}
+
+</style>
+</head>
 <body>
 <div id="spacer" data-anchor="top"><span id="top" aria-hidden="true"></span></div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
