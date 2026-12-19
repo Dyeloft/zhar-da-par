@@ -1823,7 +1823,7 @@ else {
     for (const n of [-1, 0, 1]) for (const x of ((BZ.map[iso(plus(d, n))] || {})[u] || [])) out.push([x[0] + n * 24, x[1] + n * 24]);
     return BZ.memo[key] = out;
   }
-  const unitFree = (u, d, a, h) => !spans(u, d).some(x => x[0] < a + h && x[1] + GAP[u] > a);
+  const unitFree = (u, d, a, h) => !spans(u, d).some(x => x[0] - GAP[u] < a + h && x[1] + GAP[u] > a);
   const unitsFor = b => st.chan ? [CHANU[b]] : UNITS[b];
   const freeUnits = (b, d, a, h) => has(d) ? unitsFor(b).filter(u => unitFree(u, d, a, h)) : [];
   const isFree = (b, d, a, h) => !has(d) || freeUnits(b, d, a, h).length > 0;
@@ -1837,7 +1837,7 @@ else {
     const lo = dayFrom(d), mh = minH(kind(d)), C = closeH(d), out = [];
     for (const u of unitsFor(b)) {
       let a = lo;
-      const bs = spans(u, d).map(x => [x[0], x[1] + GAP[u]]).sort((p, q) => p[0] - q[0]);
+      const bs = spans(u, d).map(x => [x[0] - GAP[u], x[1] + GAP[u]]).sort((p, q) => p[0] - q[0]);
       for (const [x0, x1] of [...bs, [C, C]]) { const z = Math.min(x0, C); if (z - a >= mh) out.push([a, z]); a = Math.max(a, x1); }
     }
     out.sort((p, q) => p[0] - q[0] || q[1] - p[1]);
