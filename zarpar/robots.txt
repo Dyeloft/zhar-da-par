@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sukurovdilhus920-debug.github.io/zhar-da-par/sitemap.xml
